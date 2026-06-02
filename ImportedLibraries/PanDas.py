@@ -125,7 +125,7 @@ movies = pd.read_csv(r'C:\Users\City Computer\Desktop\VS\python\ImportedLibrarie
 #->3 find director with more popularity
 # print(movies.groupby('Director')['No_of_Votes'].sum().sort_values(ascending = False).head(1))
 #->4 find highest rated movie of each genre
-# movies.groupby('genre')['IMDB_Rating','']sort_values later.....
+
 #->5 no of done by by each actor
 # print(movies.columns)
 # movies['Star1'].value_counts()
@@ -134,6 +134,26 @@ movies = pd.read_csv(r'C:\Users\City Computer\Desktop\VS\python\ImportedLibrarie
 # groupby -> desired coulumn -> aggregate (sum etc)
 
 #looping on groups
+#->4 find highest rated movie of each genre 
+
 genres = movies.groupby('Genre')
-for groups, data in genres:
-    print(type(groups), type(data))
+# for data in genres:
+#     new = (data[data['IMDB_Rating'] == data['IMDB_Rating'].max()])
+#     print(new)
+  
+#find no of movies start with A in each genre
+# def nomov(group):
+#     return group['Series_Title'].str.startswith('A').sum()
+
+# print(genres.apply(nomov))
+
+# find ranking of each movie in the group(genre) according to imdb rating
+# def rank_movie(group):
+#     group['rank_movies'] = group['IMDB_Rating'].rank(ascending = False)
+#     return group 
+    
+
+# print(genres.apply(rank_movie) )   
+   
+#find normalized rating for each group   
+   
